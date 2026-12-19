@@ -12,6 +12,13 @@
 !source/**
 !tests/
 !tests/**
+tests/**/*.exe
+tests/**/*.pdb
+tests/**/*.lib
+tests/**/*.o
+tests/**/*.obj
+tests/**/dub.selections.json
+tests/**/.dub/
 !changelog-details/
 !changelog-details/**
 !.github/
