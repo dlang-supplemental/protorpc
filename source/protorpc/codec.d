@@ -126,9 +126,16 @@ private bool _alreadyVisiting(const(string)[] list, string target) @safe @nogc p
 }
 
 /// Mix into a message struct to enforce its Protobuf schema at compile time.
+/// Uses local imports inside CTFE lambdas so selective imports work without polluting `T`.
 mixin template AssertValidProtoSchema(T)
 {
-    static assert(validateProtoSchema!T() == "", "Invalid Protobuf schema: " ~ validateProtoSchema!T());
+    static assert(() {
+        import protorpc.codec : validateProtoSchema;
+        return validateProtoSchema!T();
+    }() == "", "Invalid Protobuf schema: " ~ () {
+        import protorpc.codec : validateProtoSchema;
+        return validateProtoSchema!T();
+    }());
 }
 
 private void encodeScalarValue(E, WireHint hint)(ref DynamicWireWriter w, uint fieldNumber, const E v, bool omitDefault) @safe

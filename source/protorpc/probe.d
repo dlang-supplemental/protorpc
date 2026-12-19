@@ -65,23 +65,38 @@ string validateProbeAnchors(T)()
     return "";
 }
 
-/// Enforce at compile time (only under `UiTestProbe`/`DewTestProbe`) that `AppType`
-/// implements `probeSnapshot()` and `probeDispatch(const UiCommand)` and has valid unique `@probeAnchor` IDs.
-mixin template AssertTestableUi(AppType)
+/// CTFE contract validator for `AssertTestableUi`; returns `""` when valid or when probe mode is disabled.
+string validateTestableUi(AppType)()
 {
     static if (uiTestProbeEnabled)
     {
-        static assert(validateProbeAnchors!AppType() == "",
-            "Invalid @probeAnchor contract: " ~ validateProbeAnchors!AppType());
-        static assert(__traits(hasMember, AppType, "probeSnapshot"),
-            AppType.stringof ~ " must define UiSnapshot probeSnapshot() when UiTestProbe/DewTestProbe is enabled");
-        static assert(is(typeof(AppType.init.probeSnapshot()) == UiSnapshot),
-            AppType.stringof ~ ".probeSnapshot() must return UiSnapshot");
-        static assert(__traits(hasMember, AppType, "probeDispatch"),
-            AppType.stringof ~ " must define UiCommandResult probeDispatch(const UiCommand) when UiTestProbe/DewTestProbe is enabled");
-        static assert(is(typeof(AppType.init.probeDispatch(UiCommand.init)) == UiCommandResult),
-            AppType.stringof ~ ".probeDispatch(const UiCommand) must return UiCommandResult");
+        enum string anchorErr = validateProbeAnchors!AppType();
+        if (anchorErr.length)
+            return "Invalid @probeAnchor contract: " ~ anchorErr;
+        static if (!__traits(hasMember, AppType, "probeSnapshot"))
+            return AppType.stringof ~ " must define UiSnapshot probeSnapshot() when UiTestProbe/DewTestProbe is enabled";
+        else static if (!is(typeof(AppType.init.probeSnapshot()) == UiSnapshot))
+            return AppType.stringof ~ ".probeSnapshot() must return UiSnapshot";
+        static if (!__traits(hasMember, AppType, "probeDispatch"))
+            return AppType.stringof ~ " must define UiCommandResult probeDispatch(const UiCommand) when UiTestProbe/DewTestProbe is enabled";
+        else static if (!is(typeof(AppType.init.probeDispatch(UiCommand.init)) == UiCommandResult))
+            return AppType.stringof ~ ".probeDispatch(const UiCommand) must return UiCommandResult";
     }
+    return "";
+}
+
+/// Enforce at compile time (only under `UiTestProbe`/`DewTestProbe`) that `AppType`
+/// implements `probeSnapshot()` and `probeDispatch(const UiCommand)` and has valid unique `@probeAnchor` IDs.
+/// Uses local imports inside CTFE lambdas so selective imports work without polluting `AppType`.
+mixin template AssertTestableUi(AppType)
+{
+    static assert(() {
+        import protorpc.probe : validateTestableUi;
+        return validateTestableUi!AppType();
+    }() == "", () {
+        import protorpc.probe : validateTestableUi;
+        return validateTestableUi!AppType();
+    }());
 }
 
 // ---------------------------------------------------------------------------

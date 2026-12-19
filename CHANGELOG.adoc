@@ -6,6 +6,12 @@ toc::[]
 
 == 2026-12-19
 
+=== v0.1.1 — Selective-import mixin fix & repo hygiene
+
+* Fixed `AssertValidProtoSchema` and `AssertTestableUi` mixin templates to resolve validator helpers via local CTFE imports so consumers using selective imports (e.g. `import protorpc.probe : AssertTestableUi`) compile cleanly without polluting target structs.
+* Added `validateTestableUi!AppType()` helper and selective-import regression checks in `tests/conformance.d`.
+* Untracked accidental build artifacts in `tests/conformance-tgc/`.
+
 === v0.1.0 — Initial `protorpc` release
 
 * Pure-D `@safe @nogc pure nothrow` Protobuf wire reader/writer (`protorpc.wire`) with ZigZag, canonical negative `int32`, and nested group skipping.

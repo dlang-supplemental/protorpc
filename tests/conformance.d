@@ -318,10 +318,36 @@ private void testTransportsAndGrpc()
     }
 }
 
+void testSelectiveMixinImports()
+{
+    static struct SelectiveMsg
+    {
+        import protorpc.codec : protoField, AssertValidProtoSchema;
+        @protoField(1) uint value;
+        mixin AssertValidProtoSchema!SelectiveMsg;
+    }
+
+    static struct SelectiveUi
+    {
+        import protorpc.probe : probeAnchor, AssertTestableUi, UiSnapshot, UiCommand, UiCommandResult;
+        @probeAnchor("sel.btn") static immutable string btn = "sel.btn";
+        UiSnapshot probeSnapshot() @safe { return UiSnapshot.init; }
+        UiCommandResult probeDispatch(const UiCommand) @safe { return UiCommandResult(true, "ok", 1); }
+        mixin AssertTestableUi!SelectiveUi;
+    }
+
+    SelectiveMsg m;
+    m.value = 7;
+    check(m.value == 7, "AssertValidProtoSchema works with selective imports");
+    SelectiveUi ui;
+    check(ui.probeDispatch(UiCommand.init).accepted, "AssertTestableUi works with selective imports");
+}
+
 void main()
 {
     check(protorpcVersion.length > 0, "VERSION string-imported");
     check(uiTestProbeEnabled, "UiTestProbe enabled in conformance build");
+    testSelectiveMixinImports();
     testProtobufWireConformance();
     testTransportsAndGrpc();
     version (ProtorpcUseTgc)
