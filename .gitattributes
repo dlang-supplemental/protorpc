@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.d text eol=lf
+*.sdl text eol=lf
+*.md text eol=lf
+*.adoc text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf

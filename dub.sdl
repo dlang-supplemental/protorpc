@@ -1,0 +1,37 @@
+name "protorpc"
+description "Pure-D Protobuf wire codec, CTFE schema validation, locality-aware multi-transport IPC/gRPC router, and compile-time UI test probe"
+authors "amdphreak"
+copyright "Copyright © 2026, dlang-supplemental contributors"
+license "BSL-1.0"
+# Version comes from VERSION + git tag vX.Y.Z.
+
+targetType "library"
+targetName "protorpc"
+
+importPaths "source"
+sourcePaths "source"
+stringImportPaths "."
+
+libs "ws2_32" platform="windows"
+
+configuration "library" {
+  targetType "library"
+}
+
+configuration "minimal" {
+  targetType "library"
+  versions "ProtorpcNoNetwork"
+}
+
+configuration "unittest" {
+  targetType "library"
+  versions "UiTestProbe"
+}
+
+configuration "conformance" {
+  targetType "executable"
+  targetName "protorpc-conformance"
+  mainSourceFile "tests/conformance.d"
+  sourcePaths "source"
+  versions "UiTestProbe"
+}

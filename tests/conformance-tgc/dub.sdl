@@ -1,0 +1,14 @@
+name "protorpc-conformance-tgc"
+description "Protobuf/gRPC/IPC conformance suite under tgc"
+authors "amdphreak"
+license "BSL-1.0"
+
+targetType "executable"
+targetName "protorpc-conformance-tgc"
+
+mainSourceFile "../conformance.d"
+sourceFiles "../conformance.d"
+
+dependency "protorpc" path="../.."
+dependency "tgc" version="~>0.2.0"
+versions "Tgc_default" "ProtorpcUseTgc" "UiTestProbe"

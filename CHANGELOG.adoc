@@ -1,0 +1,15 @@
+= Changelog
+:toc: macro
+:toclevels: 2
+
+toc::[]
+
+== 2026-12-19
+
+=== v0.1.0 — Initial `protorpc` release
+
+* Pure-D `@safe @nogc pure nothrow` Protobuf wire reader/writer (`protorpc.wire`) with ZigZag, canonical negative `int32`, and nested group skipping.
+* CTFE-validated struct codec (`protorpc.codec`) supporting `proto3` defaults, packed/unpacked repeated interop, submessage merging, and reserved/duplicate field checks.
+* Transport-agnostic RPC envelope (`protorpc.envelope`), HTTP/2 cleartext gRPC unary client/server (`protorpc.grpc`), multi-transport IPC (`protorpc.transport`: `mem://`, Windows Named Pipes, POSIX Unix sockets, `tcp://`, `grpc://`), and locality-aware router (`protorpc.router`).
+* Compile-time UI test probe contract and typed RPC service/client (`protorpc.probe`) with `@probeAnchor` CTFE checks and `UiTestProbe` / `DewTestProbe` gating.
+* Detail: xref:changelog-details/2026-12-19 - initial protorpc library.adoc[Initial `protorpc` library].

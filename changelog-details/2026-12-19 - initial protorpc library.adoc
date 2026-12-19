@@ -1,0 +1,7 @@
+= 2026-12-19 — Initial `protorpc` library
+
+Greenfield pure-D Protobuf wire codec, CTFE schema validator, locality-aware multi-transport IPC/gRPC router, and compile-time UI test probe library (`dlang-supplemental/protorpc`).
+
+* Decouples the Protobuf wire format from transport framing so local clients use `mem://`, Windows Named Pipes (`PIPE_REJECT_REMOTE_CLIENTS`), or POSIX Unix domain sockets while network clients use framed TCP or HTTP/2 cleartext gRPC.
+* Validates Protobuf schemas (`@protoField`, reserved range `19000..19999`, duplicates, wire hints) and UI probe anchors (`@probeAnchor`) at compile time via CTFE.
+* Verified by `dub test`, `dub build --config=minimal`, and the full conformance suite on both default runtime and `tgc`.

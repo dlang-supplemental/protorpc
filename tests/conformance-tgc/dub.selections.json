@@ -1,0 +1,7 @@
+{
+	"fileVersion": 1,
+	"versions": {
+		"protorpc": {"path":"../../"},
+		"tgc": "0.2.1"
+	}
+}
